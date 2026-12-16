@@ -17,3 +17,4 @@ class PasswordGenerator:
         self.use_upper = use_upper
         self.use_digits = use_digits
         self.use_symbols = use_symbols
+        
