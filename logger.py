@@ -11,6 +11,5 @@ def write_log (message: str , path: str = LOG_FILE) -> None:
         
         
         
-#inquiline was here!     فایل logger کامیت شد  
-
+#inquiline was here!  
         
