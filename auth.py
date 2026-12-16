@@ -17,3 +17,27 @@ class MasterAuth:
         اگر هنوز رمز اصلی تعریف نشده باشد، True برمی‌گرداند
         """
         return self._master is None
+
+    def create_master(self,password: str,confirm: str) -> str:
+        """
+        در اولین اجرا رمز اصلی را تعریف می‌کند
+        کاربر باید رمز را دو بار وارد کرده باشد
+        """
+        if len(password) < MIN_MASTER_LENGTH:
+            raise InvalidLengthError(f"طول رمز اصلی باید حداقل {MIN_MASTER_LENGTH} کاراکتر باشد")
+        if password != confirm:
+            raise PasswordMismatchError("رمز وارد شده با تکرار آن یکسان نیست")
+        self._master = password
+        return password
+
+if __name__ == "__main__":
+    # تست ساده برای مطمئن شدن از درست کار کردن توابع
+    auth1 = MasterAuth(None)
+    print("اولین اجرا؟",auth1.is_first_run())          # باید True باشد
+
+    auth2 = MasterAuth("mypassword123")
+    print("اولین اجرا؟",auth2.is_first_run())          # باید False باشد
+
+    auth3 = MasterAuth(None)
+    result = auth3.create_master("password1","password1")
+    print("رمز ساخته شده:",result)                     # باید password1 چاپ شود
