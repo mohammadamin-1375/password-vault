@@ -44,3 +44,16 @@ class PasswordGenerator:
         for c in chars:
             result = result + c
         return result
+    def used_categories(password: str) -> set[str]:
+      """دسته های استفاده شده توی رمز رو برمی گردونه"""
+      cats = set()
+      for ch in password:
+         if ch in LOWER:
+            cats.add("lower")
+         elif ch in UPPER:
+            cats.add("upper")
+         elif ch in DIGITS:
+             cats.add("digit")
+         else:
+            cats.add("symbol")
+      return cats  
