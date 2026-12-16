@@ -8,7 +8,7 @@ class InvalidLengthError(VaultError):
     """وقتی که طول رمز عبور بیش از حد باشد"""
     pass
 
-class DupSiteError(VaultError):
+class DuplicateSiteError(VaultError):
     """وقتی که سایت تکراری باشد"""
     pass
 
