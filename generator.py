@@ -30,3 +30,17 @@ class PasswordGenerator:
     def alphabet(self) -> str:
         """همه کاراکترهای مجاز پشت هم"""
         return "".join(self.active_groups())
+    def generate(self) -> str:
+        """ساختن رمز تصادفی"""
+        chars = []
+        for g in self.active_groups():
+            c = random.choice(g)
+            chars.append(c)
+        alphabet = self.alphabet()
+        while len(chars) < self.length:
+            chars.append(random.choice(alphabet))
+        random.shuffle(chars)
+        result = ""
+        for c in chars:
+            result = result + c
+        return result
