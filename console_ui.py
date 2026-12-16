@@ -1,0 +1,48 @@
+#برای ارتباط با کاربر
+#دقت کنید شماها نباید داخل کدتون پرینت یا اینپوت بزارید پس اگر چیزی میخواستید که نبود بهم بگید اضافه کنم
+
+def get_int(prompt: str, min_value: int, max_value: int) -> int:
+    """گرفتن عدد از کاربر و چک کردن درست بودن عدد"""
+    while True:
+        user_input = input(prompt).strip()
+        if user_input == "":
+            print("لطفا یک عدد وارد کن")
+            continue
+        try:
+            number = int(user_input)
+        except ValueError:
+            print("ورودی باید عدد باشه دوباره تلاش کن.")
+            continue
+        if number < min_value or number > max_value:
+            print(f"عدد باید بین {min_value} و {max_value} باشه")
+        else:
+            return number
+#دریافت متن
+
+def get_text(prompt: str) -> str:
+    """گرفتن یک متن از کاربر"""
+    while True:
+        user_text = input(prompt).strip()
+        if user_text:
+            return user_text
+        else:
+            print("بخش متنی رو نمیتونید خالی بزارید متن وارد کنید.")
+            
+#دریافت بولین
+
+def ask_yes_no(prompt: str) -> bool:
+    """پرسیدن سوال بله یا خیر از کاربر"""
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer == "y":
+            return True
+
+        elif answer == "n":
+            return False
+        else:
+            print(" فقط y یا n وارد کنید.")
+
+
+#inquiline was here!
+
+    
