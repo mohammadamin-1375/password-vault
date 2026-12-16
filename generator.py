@@ -44,7 +44,7 @@ class PasswordGenerator:
         for c in chars:
             result = result + c
         return result
-    def used_categories(password: str) -> set[str]:
+def used_categories(password: str) -> set[str]:
       """دسته های استفاده شده توی رمز رو برمی گردونه"""
       cats = set()
       for ch in password:
@@ -57,7 +57,7 @@ class PasswordGenerator:
          else:
             cats.add("symbol")
       return cats  
-    def check_strength(password: str) -> str:
+def check_strength(password: str) -> str:
       """قدرت رمز رو برمی گردونه"""
       num = len(used_categories(password))
       if len(password) < 8:
@@ -68,3 +68,17 @@ class PasswordGenerator:
         if num >= 3:
             return STRONG
       return MEDIUM
+# اینجا تست می کنیم
+if __name__ == "__main__":
+    print("--- تست check_strength ---")
+    print(check_strength("abc"))
+    print(check_strength("abcd1234"))
+    print(check_strength("Abcdefgh12!x"))
+
+    print("--- تست generator ---")
+    g = PasswordGenerator(10)
+    print(g.generate())
+    print(g.active_groups())
+
+    print("--- تست used_categories ---")
+    print(used_categories("abC1"))
