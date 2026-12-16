@@ -57,3 +57,14 @@ class PasswordGenerator:
          else:
             cats.add("symbol")
       return cats  
+    def check_strength(password: str) -> str:
+      """قدرت رمز رو برمی گردونه"""
+      num = len(used_categories(password))
+      if len(password) < 8:
+        return WEAK
+      if num == 1:
+        return WEAK
+      if len(password) >= 12:
+        if num >= 3:
+            return STRONG
+      return MEDIUM
