@@ -16,11 +16,11 @@ class SiteNotFoundError(VaultError):
     """وقتی که سایت پیدا نشود"""
     pass
 
-class PasswordMatchError(VaultError):
+class PasswordMismatchError(VaultError):
     """وقتی که رمز عبور اول با رمز عبور دوم یکسان نباشه"""
     pass
 
-class AttemptError(VaultError):
+class AuthLockedError(VaultError):
     """وقتی تعداد تلاش های ورود تموم شده باشه"""
     pass
 

@@ -1,23 +1,22 @@
 #برای ارتباط با کاربر
 #دقت کنید شماها نباید داخل کدتون پرینت یا اینپوت بزارید پس اگر چیزی میخواستید که نبود بهم بگید اضافه کنم
-from config import MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH
-from errors import InvalidLengthError
 
-def get_int(prompt: str) -> int:
-    """دریافت یک عدد از کاربر با بررسی طول رمز عبور"""
+def get_int(prompt: str, min_value: int, max_value: int) -> int:
+    """گرفتن عدد از کاربر و چک کردن درست بودن عدد"""
     while True:
+        user_input = input(prompt).strip()
+        if user_input == "":
+            print("لطفا یک عدد وارد کن")
+            continue
         try:
-            number = int(input(prompt))
-            if number < MIN_PASSWORD_LENGTH or number > MAX_PASSWORD_LENGTH:
-                raise InvalidLengthError(
-                    f"طول رمز باید بین {MIN_PASSWORD_LENGTH} و {MAX_PASSWORD_LENGTH} باشد."
-                )
-            return number
+            number = int(user_input)
         except ValueError:
-            print(" یک عدد معتبر وارد کنید.")
-        except InvalidLengthError as error:
-            print(error)
-
+            print("ورودی باید عدد باشه دوباره تلاش کن.")
+            continue
+        if number < min_value or number > max_value:
+            print(f"عدد باید بین {min_value} و {max_value} باشه")
+        else:
+            return number
 #دریافت متن
 
 def get_text(prompt: str) -> str:
@@ -27,10 +26,23 @@ def get_text(prompt: str) -> str:
         if user_text:
             return user_text
         else:
-            print("بخش متنی رو نمیتونید خالی بزارید لطفا متن وارد کنید.")
+            print("بخش متنی رو نمیتونید خالی بزارید متن وارد کنید.")
             
-            
+#دریافت بولین
 
-    
-      
+def ask_yes_no(prompt: str) -> bool:
+    """پرسیدن سوال بله یا خیر از کاربر"""
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer == "y":
+            return True
+
+        elif answer == "n":
+            return False
+        else:
+            print(" فقط y یا n وارد کنید.")
+
+
+#inquiline was here!
+
     
