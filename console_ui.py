@@ -18,6 +18,18 @@ def get_int(prompt: str) -> int:
         except InvalidLengthError as error:
             print(error)
 
+#دریافت متن
+
+def get_text(prompt: str) -> str:
+    """گرفتن یک متن از کاربر"""
+    while True:
+        user_text = input(prompt).strip()
+        if user_text:
+            return user_text
+        else:
+            print("بخش متنی رو نمیتونید خالی بزارید لطفا متن وارد کنید.")
+            
+            
 
     
       
