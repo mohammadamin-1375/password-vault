@@ -27,3 +27,6 @@ class PasswordGenerator:
         if self.use_symbols == True:
             groups.append(SYMBOLS)
         return groups   
+    def alphabet(self) -> str:
+        """همه کاراکترهای مجاز پشت هم"""
+        return "".join(self.active_groups())
