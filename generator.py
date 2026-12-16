@@ -17,4 +17,13 @@ class PasswordGenerator:
         self.use_upper = use_upper
         self.use_digits = use_digits
         self.use_symbols = use_symbols
-        
+    def active_groups(self) -> list[str]:
+        """لیست دسته های کاراکتری که روشن هستند"""
+        groups = [LOWER]
+        if self.use_upper == True:
+            groups.append(UPPER)
+        if self.use_digits == True:
+            groups.append(DIGITS)
+        if self.use_symbols == True:
+            groups.append(SYMBOLS)
+        return groups   
