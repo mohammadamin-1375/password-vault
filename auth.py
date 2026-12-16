@@ -11,3 +11,9 @@ class MasterAuth:
         """
         self._master = saved_master
         self.tries_left = MAX_LOGIN_TRIES
+
+    def is_first_run(self) -> bool:
+        """
+        اگر هنوز رمز اصلی تعریف نشده باشد، True برمی‌گرداند
+        """
+        return self._master is None
