@@ -1,4 +1,3 @@
-#این فایل برای چک کردن رمزه
 import random
 from config import LOWER, UPPER, DIGITS, SYMBOLS, WEAK, MEDIUM, STRONG
 from config import MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH
