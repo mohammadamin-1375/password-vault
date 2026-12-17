@@ -12,7 +12,7 @@ class PasswordGenerator:
         if length < MIN_PASSWORD_LENGTH:
             raise InvalidLengthError("password is shorter than valid one")
         if length > MAX_PASSWORD_LENGTH:
-            raise InvalidLengthError("password is  than valid one")
+            raise InvalidLengthError("password is longer than valid one")
         self.length = length
         self.use_upper = use_upper
         self.use_digits = use_digits
@@ -70,15 +70,15 @@ def check_strength(password: str) -> str:
       return MEDIUM
 # اینجا تست می کنیم
 if __name__ == "__main__":
-    print("--- تست check_strength ---")
+    print("--- check_strength test: ---")
     print(check_strength("abc"))
     print(check_strength("abcd1234"))
     print(check_strength("Abcdefgh12!x"))
 
-    print("--- تست generator ---")
+    print("--- generator test ---")
     g = PasswordGenerator(10)
     print(g.generate())
     print(g.active_groups())
 
-    print("--- تست used_categories ---")
+    print("---used_categories test ---")
     print(used_categories("abC1"))
