@@ -1,0 +1,43 @@
+from errors import DuplicateSiteError
+Entry =tuple[str,str]
+class Vault:
+    """رمزهای عبور سایت هارا مدیریت و نگهداری میکند"""
+    def __init__(self, entries:dict[str,Entry]|None=None)->None:
+        """ مخزن اولیه رمزهای عبور را ایجاد میکند"""
+        if entries is None:
+          entries={}
+        self.entries=entries
+def add_entry(self,site:str,username:str,password:str)->None:
+        """رمز حدید اضافه میکند"""
+        site=site.strip().lower()
+        if not site or not username or not password:
+            raise ValueError("Field can't be empty")
+        if site in self.entries:
+            raise DuplicateSiteError(site)
+        self.entries[site] = (username, password)
+def find(self, text: str) -> dict[str, Entry]:
+        """سایت‌ها را بر اساس متن جستجو پیدا می‌کند"""
+        text = text.lower()
+        result = {}
+        for site, entry in self.entries.items():
+            if text in site:
+                result[site] = entry
+        return result
+     def list_sorted(self) -> list[tuple[str, str, str]]:
+        """اطلاعات سایت ها را بر اساس نام سایت به ترتیب حروف الفبا مرتب کرده و برمیگداند"""
+        result=[]
+        for site in sorted(self.entries):
+           username,password=self.entries[site]
+           result.append((site,username,password))
+        return result
+         
+if __name__=="__main__":
+    v=Vault()
+    print(v.entries)
+    v.add_entry("GitHub","Ali","1234")
+    print(v.entries)
+    v.add_entry("Gitland","Reza","1357")
+    v.add_entry("Gmail","Sara","abcd")
+    print(v.find("GIT"))
+    print(v.find("zzz"))
+    print(v.list_sorted())
