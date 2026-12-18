@@ -23,3 +23,10 @@ def find(self, text: str) -> dict[str, Entry]:
             if text in site:
                 result[site] = entry
         return result
+     def list_sorted(self) -> list[tuple[str, str, str]]:
+        """اطلاعات سایت ها را بر اساس نام سایت به ترتیب حروف الفبا مرتب کرده و برمیگداند"""
+        result=[]
+        for site in sorted(self.entries):
+           username,password=self.entries[site]
+           result.append((site,username,password))
+        return result
