@@ -18,8 +18,23 @@ def write_json(path: str , data:list | dict) -> None:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
+def read_json(path: str, default: list | dict) -> list | dict:
+    """فایل جیسن میخونه. اگر فایل وجود نداشت میسازه"""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        write_json(path,default)
+        return default
+    except json.JSONDecodeError:
+        raise CorruptFileError("فایل خراب است")
+
+
+
 if __name__ == "__main__":
     ensure_data_dir()
     print("ok")
     write_json("data/test.json", [{"site": "گوگل"}])
+    print(read_json("data/test.json", []))
+    print(read_json("data/missing.json", []))
 
