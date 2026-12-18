@@ -31,7 +31,7 @@ def read_json(path: str, default: list | dict) -> list | dict:
 
 
 def save_vault(entries: dict[str, Entry], path: str = VAULT_FILE) -> None:
-    """رمز هارو در فایل ذخیره میکنه. ون جیسن تاپل نداره پس هر رمز را به دیکشنری تبدیل میکنیم"""
+    """رمز هارو در فایل ذخیره میکنه. چون جیسن تاپل نداره پس هر رمز را به دیکشنری تبدیل میکنیم"""
     result = []
     for site, (username, password) in entries.items():
         result.append({"site": site, "username": username, "password":  password})
