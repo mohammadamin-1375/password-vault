@@ -15,3 +15,11 @@ def add_entry(self,site:str,username:str,password:str)->None:
         if site in self.entries:
             raise DuplicateSiteError(site)
         self.entries[site] = (username, password)
+def find(self, text: str) -> dict[str, Entry]:
+        """سایت‌ها را بر اساس متن جستجو پیدا می‌کند"""
+        text = text.lower()
+        result = {}
+        for site, entry in self.entries.items():
+            if text in site:
+                result[site] = entry
+        return result
