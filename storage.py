@@ -38,6 +38,15 @@ def save_vault(entries: dict[str, Entry], path: str = VAULT_FILE) -> None:
     write_json(path, result)
 
 
+def load_vault(path: str = VAULT_FILE) -> tuple[dict[str, Entry], list[str]]:
+    """فایل را میخواند و دیکشنری رمز ها و لیست هشدارها رو برمیگردونه"""
+    items = read_json(path, [])
+    entries = {}
+    for item in items:
+        entries[item["site"]] = (item["username"], item["password"])
+    return entries, []
+
+
 if __name__ == "__main__":
     ensure_data_dir()
     print("ok")
@@ -45,4 +54,6 @@ if __name__ == "__main__":
     print(read_json("data/test.json", []))
     print(read_json("data/missing.json", []))
     save_vault({"github": ("demo_dev", "XK9")})
-
+    entries, warnings = load_vault()
+    print(entries)
+    print(warnings)
