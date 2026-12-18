@@ -30,3 +30,14 @@ def find(self, text: str) -> dict[str, Entry]:
            username,password=self.entries[site]
            result.append((site,username,password))
         return result
+         
+if __name__=="__main__":
+    v=Vault()
+    print(v.entries)
+    v.add_entry("GitHub","Ali","1234")
+    print(v.entries)
+    v.add_entry("Gitland","Reza","1357")
+    v.add_entry("Gmail","Sara","abcd")
+    print(v.find("GIT"))
+    print(v.find("zzz"))
+    print(v.list_sorted())
