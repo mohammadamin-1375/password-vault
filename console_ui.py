@@ -43,6 +43,13 @@ def ask_yes_no(prompt: str) -> bool:
             print(" فقط y یا n وارد کنید.")
 
 
+
+
+#مرحله دوم
+
+def mask(password: str) -> str:
+    """قایم کردن پسورد با ستاره"""
+    return '*' * len(password)
 #inquiline was here!
 
     
