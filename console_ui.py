@@ -43,6 +43,37 @@ def ask_yes_no(prompt: str) -> bool:
             print(" فقط y یا n وارد کنید.")
 
 
+
+
+#مرحله دوم
+#قایم کردن پسورد با ستاره
+def mask(password: str) -> str:
+    """قایم کردن پسورد با ستاره"""
+    return '*' * len(password)
+
+
+
+
+#چاپ جدول
+def print_table(headers: list[str], rows: list[tuple]) -> None:
+    """چاپ جدول با هدر و ردیف ها"""
+    widths = [len(header) for header in headers]
+    for row in rows:
+        for index, value in enumerate(row):
+            widths[index] = max(widths[index], len(str(value)))
+    print(" | ".join(headers[index].ljust(widths[index]) for index in range(len(headers))))
+    print("+".join("-" * (width + 1) for width in widths))
+    for row in rows:
+        print(" | ".join(str(value).ljust(widths[index]) for index, value in enumerate(row)))
+
+
+
+
+def show_warnings(warnings: list[str]) -> None:
+    """هر هشدار را با یک علامت ⚠️ چاپ می کند"""
+    for warning in warnings:
+        print(f"⚠️ {warning}")
+
 #inquiline was here!
 
     
