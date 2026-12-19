@@ -7,7 +7,7 @@ class Vault:
         if entries is None:
           entries={}
         self.entries=entries
-def add_entry(self,site:str,username:str,password:str)->None:
+    def add_entry(self,site:str,username:str,password:str)->None:
         """رمز حدید اضافه میکند"""
         site=site.strip().lower()
         if not site or not username or not password:
@@ -15,7 +15,7 @@ def add_entry(self,site:str,username:str,password:str)->None:
         if site in self.entries:
             raise DuplicateSiteError(site)
         self.entries[site] = (username, password)
-def find(self, text: str) -> dict[str, Entry]:
+    def find(self, text: str) -> dict[str, Entry]:
         """سایت‌ها را بر اساس متن جستجو پیدا می‌کند"""
         text = text.lower()
         result = {}
@@ -23,14 +23,14 @@ def find(self, text: str) -> dict[str, Entry]:
             if text in site:
                 result[site] = entry
         return result
-     def list_sorted(self) -> list[tuple[str, str, str]]:
+    def list_sorted(self) -> list[tuple[str, str, str]]:
         """اطلاعات سایت ها را بر اساس نام سایت به ترتیب حروف الفبا مرتب کرده و برمیگداند"""
         result=[]
         for site in sorted(self.entries):
            username,password=self.entries[site]
            result.append((site,username,password))
         return result
-         
+    
 if __name__=="__main__":
     v=Vault()
     print(v.entries)
