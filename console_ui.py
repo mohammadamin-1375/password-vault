@@ -50,6 +50,21 @@ def ask_yes_no(prompt: str) -> bool:
 def mask(password: str) -> str:
     """قایم کردن پسورد با ستاره"""
     return '*' * len(password)
+
+
+
+def print_table(headers: list[str], rows: list[tuple]) -> None:
+    """چاپ جدول با هدر و ردیف ها"""
+    widths = [len(header) for header in headers]
+    for row in rows:
+        for index, value in enumerate(row):
+            widths[index] = max(widths[index], len(str(value)))
+    print(" | ".join(headers[index].ljust(widths[index]) for index in range(len(headers))))
+    print("+".join("-" * width for width in widths))
+    for row in rows:
+        print(" | ".join(str(value).ljust(widths[index]) for index, value in enumerate(row)))
+        
+
 #inquiline was here!
 
     
