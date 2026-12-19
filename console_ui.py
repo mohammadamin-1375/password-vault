@@ -62,7 +62,7 @@ def print_table(headers: list[str], rows: list[tuple]) -> None:
         for index, value in enumerate(row):
             widths[index] = max(widths[index], len(str(value)))
     print(" | ".join(headers[index].ljust(widths[index]) for index in range(len(headers))))
-    print("+".join("-" * width for width in widths))
+    print("+".join("-" * (width + 1) for width in widths))
     for row in rows:
         print(" | ".join(str(value).ljust(widths[index]) for index, value in enumerate(row)))
 
