@@ -1,5 +1,5 @@
 from config import MAX_LOGIN_TRIES,MIN_MASTER_LENGTH
-from errors import InvalidLengthError,PasswordMismatchError
+from errors import AuthLockedError, InvalidLengthError, PasswordMismatchError
 
 class MasterAuth:
     """کلاس مدیریت رمز اصلی و وضعیت ورود"""
@@ -18,6 +18,23 @@ class MasterAuth:
         """
         return self._master is None
 
+    def is_locked(self) -> bool:
+        """
+        اگر فرصت‌ها تمام شده باشد، True برمی‌گرداند
+        """
+        return self.tries_left <= 0
+
+    def check(self, password: str) -> bool:
+        """
+        رمز اصلی را بررسی می‌کند و در صورت اشتباه بودن یک فرصت کم می‌کند
+        """
+        if self.is_locked():
+            raise AuthLockedError("ورود قفل شده است")
+        if password == self._master:
+            return True
+        self.tries_left -= 1
+        return False
+        
     def create_master(self,password: str,confirm: str) -> str:
         """
         در اولین اجرا رمز اصلی را تعریف می‌کند
