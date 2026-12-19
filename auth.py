@@ -18,6 +18,12 @@ class MasterAuth:
         """
         return self._master is None
 
+    def is_locked(self) -> bool:
+        """
+        اگر فرصت‌ها تمام شده باشد، True برمی‌گرداند
+        """
+        return self.tries_left <= 0
+    
     def create_master(self,password: str,confirm: str) -> str:
         """
         در اولین اجرا رمز اصلی را تعریف می‌کند
