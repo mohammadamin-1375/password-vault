@@ -46,13 +46,15 @@ def ask_yes_no(prompt: str) -> bool:
 
 
 #مرحله دوم
-
+#قایم کردن پسورد با ستاره
 def mask(password: str) -> str:
     """قایم کردن پسورد با ستاره"""
     return '*' * len(password)
 
 
 
+
+#چاپ جدول
 def print_table(headers: list[str], rows: list[tuple]) -> None:
     """چاپ جدول با هدر و ردیف ها"""
     widths = [len(header) for header in headers]
@@ -63,7 +65,14 @@ def print_table(headers: list[str], rows: list[tuple]) -> None:
     print("+".join("-" * width for width in widths))
     for row in rows:
         print(" | ".join(str(value).ljust(widths[index]) for index, value in enumerate(row)))
-        
+
+
+
+
+def show_warnings(warnings: list[str]) -> None:
+    """هر هشدار را با یک علامت ⚠️ چاپ می کند"""
+    for warning in warnings:
+        print(f"⚠️ {warning}")
 
 #inquiline was here!
 
