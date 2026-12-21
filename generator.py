@@ -1,3 +1,4 @@
+import math
 import random
 from config import LOWER, UPPER, DIGITS, SYMBOLS, WEAK, MEDIUM, STRONG
 from config import MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH
@@ -44,6 +45,10 @@ class PasswordGenerator:
         for c in chars:
             result = result + c
         return result
+    def combinations(self) -> float:
+        """تعداد کل رمزهایی که با این تنظیمات ممکن است ساخته بشه"""
+        return math.pow(len(self.alphabet()), self.length)
+    
 def used_categories(password: str) -> set[str]:
       """دسته های استفاده شده توی رمز رو برمی گردونه"""
       cats = set()
