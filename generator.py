@@ -74,17 +74,30 @@ def check_strength(password: str) -> str:
             return STRONG
       return MEDIUM
 def strength_counts(passwords: list[str]) -> dict[str, int]:
-    """می‌شمارد چند رمز ضعیف، متوسط و قوی است"""
+    """می‌شماره چند رمز ضعیف، متوسط و قوی است"""
     counts = {WEAK: 0, MEDIUM: 0, STRONG: 0}
     for p in passwords:
         counts[check_strength(p)] += 1
     return counts
+def strength_label(level: str) -> str:
+    """نام فارسی سطح قدرت رمز را برمی‌گرداند"""
+    names = {WEAK: "ضعیف", MEDIUM: "متوسط", STRONG: "قوی"}
+    return names.get(level, "نامشخص")   
 # اینجا تست می کنیم
 if __name__ == "__main__":
     print("--- check_strength test: ---")
     print(check_strength("abc"))
     print(check_strength("abcd1234"))
     print(check_strength("Abcdefgh12!x"))
+    print("--- strength_label test ---")
+
+    print(strength_label("weak"))
+
+    print(strength_label("medium"))
+
+    print(strength_label("strong"))
+
+    print(strength_label("???"))
 
     print("--- generator test ---")
     g = PasswordGenerator(10)
