@@ -1,3 +1,4 @@
+import math
 import random
 from config import LOWER, UPPER, DIGITS, SYMBOLS, WEAK, MEDIUM, STRONG
 from config import MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH
@@ -44,6 +45,10 @@ class PasswordGenerator:
         for c in chars:
             result = result + c
         return result
+    def combinations(self) -> float:
+        """تعداد کل رمزهایی که با این تنظیمات ممکن است ساخته بشه"""
+        return math.pow(len(self.alphabet()), self.length)
+    
 def used_categories(password: str) -> set[str]:
       """دسته های استفاده شده توی رمز رو برمی گردونه"""
       cats = set()
@@ -68,12 +73,31 @@ def check_strength(password: str) -> str:
         if num >= 3:
             return STRONG
       return MEDIUM
+def strength_counts(passwords: list[str]) -> dict[str, int]:
+    """می‌شماره چند رمز ضعیف، متوسط و قوی است"""
+    counts = {WEAK: 0, MEDIUM: 0, STRONG: 0}
+    for p in passwords:
+        counts[check_strength(p)] += 1
+    return counts
+def strength_label(level: str) -> str:
+    """نام فارسی سطح قدرت رمز را برمی‌گرداند"""
+    names = {WEAK: "ضعیف", MEDIUM: "متوسط", STRONG: "قوی"}
+    return names.get(level, "نامشخص")   
 # اینجا تست می کنیم
 if __name__ == "__main__":
     print("--- check_strength test: ---")
     print(check_strength("abc"))
     print(check_strength("abcd1234"))
     print(check_strength("Abcdefgh12!x"))
+    print("--- strength_label test ---")
+
+    print(strength_label("weak"))
+
+    print(strength_label("medium"))
+
+    print(strength_label("strong"))
+
+    print(strength_label("???"))
 
     print("--- generator test ---")
     g = PasswordGenerator(10)
