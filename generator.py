@@ -73,6 +73,12 @@ def check_strength(password: str) -> str:
         if num >= 3:
             return STRONG
       return MEDIUM
+def strength_counts(passwords: list[str]) -> dict[str, int]:
+    """می‌شمارد چند رمز ضعیف، متوسط و قوی است"""
+    counts = {WEAK: 0, MEDIUM: 0, STRONG: 0}
+    for p in passwords:
+        counts[check_strength(p)] += 1
+    return counts
 # اینجا تست می کنیم
 if __name__ == "__main__":
     print("--- check_strength test: ---")
