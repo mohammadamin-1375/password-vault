@@ -66,6 +66,15 @@ def save_master(password: str, path: str = MASTER_FILE) -> None:
     write_json(path, {"master": password})
 
 
+def load_master(path: str = MASTER_FILE) -> str | None:
+    """رمز اصلی فایل را میخواند و اگر نبود none برمیگرداند"""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data["master"]
+    except (FileNotFoundError , json.JSONDecodeError, KeyError, TypeError):
+        return None
+
 if __name__ == "__main__":
     ensure_data_dir()
     print("ok")
@@ -77,3 +86,5 @@ if __name__ == "__main__":
     print(entries)
     print(warnings)
     save_master("password1")
+    print(load_master("data/no_master.json"))
+    print(load_master())
