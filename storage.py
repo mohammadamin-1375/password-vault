@@ -61,6 +61,11 @@ def load_vault(path: str = VAULT_FILE) -> tuple[dict[str, Entry], list[str]]:
     return entries, warnings
 
 
+def save_master(password: str, path: str = MASTER_FILE) -> None:
+    """رمز اصلی را در فایل ذخیره میکنیم"""
+    write_json(path, {"master": password})
+
+
 if __name__ == "__main__":
     ensure_data_dir()
     print("ok")
@@ -71,3 +76,4 @@ if __name__ == "__main__":
     entries, warnings = load_vault()
     print(entries)
     print(warnings)
+    save_master("password1")
