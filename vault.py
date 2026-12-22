@@ -30,6 +30,14 @@ class Vault:
            username,password=self.entries[site]
            result.append((site,username,password))
         return result
+
+    def get(self,site:str)->Entry:
+        """اطلاعات ورود یک سایت را برمیگرداند,اگر سایتی نباشه خطا میدهد"""
+        site=site.strip().lower()
+        if site not in self.entries:
+          raise SiteNotFoundError(site)
+        return self.entries[site]
+
     
 if __name__=="__main__":
     v=Vault()
