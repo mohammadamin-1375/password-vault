@@ -30,7 +30,25 @@ class Vault:
            username,password=self.entries[site]
            result.append((site,username,password))
         return result
+
+    def get(self,site:str)->Entry:
+        """اطلاعات ورود یک سایت را برمیگرداند,اگر سایتی نباشه خطا میدهد"""
+        site=site.strip().lower()
+        if site not in self.entries:
+          raise SiteNotFoundError(site)
+        return self.entries[site]
+
+    def edit_entry(self,site:str , username:str , password:str)->None:
+      """اطلاعات یک سایت رو ویرایش میدهد"""
+      site=site.strip().lower()
+      self.get(site)
+      self.entries[site]=(username,password)
     
+    def delete_entry(self,site:str)->None:
+      """اطلاعات یک سایت را از گاوصندوق حذف میکند"""
+      site=site.strip().lower()
+      self.get(site)
+      del self.entries[site]
 if __name__=="__main__":
     v=Vault()
     print(v.entries)
