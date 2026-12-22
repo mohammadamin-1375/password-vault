@@ -34,10 +34,10 @@ def ask_yes_no(prompt: str) -> bool:
     """پرسیدن سوال بله یا خیر از کاربر"""
     while True:
         answer = input(prompt).strip().lower()
-        if answer == "y":
+        if answer in ("y", "yes", "بله", "اره", "آره"):
             return True
 
-        elif answer == "n":
+        elif answer in ("n", "no", "خیر", "نه"):
             return False
         else:
             print(" فقط y یا n وارد کنید.")
