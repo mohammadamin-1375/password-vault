@@ -30,6 +30,41 @@ class Vault:
            username,password=self.entries[site]
            result.append((site,username,password))
         return result
+
+    def get(self,site:str)->Entry:
+        """اطلاعات ورود یک سایت را برمیگرداند,اگر سایتی نباشه خطا میدهد"""
+        site=site.strip().lower()
+        if site not in self.entries:
+          raise SiteNotFoundError(site)
+        return self.entries[site]
+
+    def edit_entry(self,site:str , username:str , password:str)->None:
+      """اطلاعات یک سایت رو ویرایش میدهد"""
+      site=site.strip().lower()
+      self.get(site)
+      self.entries[site]=(username,password)
+    
+    def delete_entry(self,site:str)->None:
+      """اطلاعات یک سایت را از گاوصندوق حذف میکند"""
+      site=site.strip().lower()
+      self.get(site)
+      del self.entries[site]
+    def find_reused_passwords(self)->dict[str,list[str]]:
+       """رمزهای تکراری و سایت هایی که از انها استفاده میکنند را برمیگرداند"""
+       passwords={}
+       for site,account in self.entries.items():
+          username,password=account
+          if password not in passwords:
+           passwords[password]=[]
+          passwords[password].append(site)
+          result={}
+       for password,sites in passwords.items():
+         if len(sites)>1:
+          result[password]=sorted(sites)
+         return result
+    def __len__(self)->int: 
+       """تعداد سایت های ذخیره شده را برمیگرداند """
+       return len(self.entries)
     
 if __name__=="__main__":
     v=Vault()
