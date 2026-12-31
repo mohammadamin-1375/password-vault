@@ -1,4 +1,4 @@
-from errors import DuplicateSiteError
+from errors import DuplicateSiteError , SiteNotFoundError
 Entry =tuple[str,str]
 class Vault:
     """رمزهای عبور سایت هارا مدیریت و نگهداری میکند"""
@@ -30,14 +30,55 @@ class Vault:
            username,password=self.entries[site]
            result.append((site,username,password))
         return result
+ 
+    def get(self,site:str)->Entry:
+        """اطلاعات ورود یک سایت را برمیگرداند,اگر سایتی نباشه خطا میدهد"""
+        site=site.strip().lower()
+        if site not in self.entries:
+          raise SiteNotFoundError(site)
+        return self.entries[site]
+
+    def edit_entry(self,site:str , username:str , password:str)->None:
+      """اطلاعات یک سایت رو ویرایش میدهد"""
+      site=site.strip().lower()
+      self.get(site)
+      self.entries[site]=(username,password)
     
-if __name__=="__main__":
-    v=Vault()
-    print(v.entries)
-    v.add_entry("GitHub","Ali","1234")
-    print(v.entries)
-    v.add_entry("Gitland","Reza","1357")
-    v.add_entry("Gmail","Sara","abcd")
-    print(v.find("GIT"))
-    print(v.find("zzz"))
-    print(v.list_sorted())
+    def delete_entry(self,site:str)->None:
+      """اطلاعات یک سایت را از گاوصندوق حذف میکند"""
+      site=site.strip().lower()
+      self.get(site)
+      del self.entries[site]
+    def find_reused_passwords(self)->dict[str,list[str]]:
+       """رمزهای تکراری و سایت هایی که از انها استفاده میکنند را برمیگرداند"""
+       passwords={}
+       for site,account in self.entries.items():
+          username, password=account
+          if password not in passwords:
+           passwords[password]=[]
+          passwords[password].append(site)
+       result={}
+       for password,sites in passwords.items():
+         if len(sites)>1:
+           result[password]=sorted(sites)
+       return result
+    def __len__(self)->int: 
+       """تعداد سایت های ذخیره شده را برمیگرداند """
+       return len(self.entries)
+
+from config import WEAK 
+from console_ui import ask_yes_no , get_text , mask,print_table
+from generator import PasswordGenerator, check_strength 
+from logger import write_log
+from storage import save_vault
+
+def ask_password() -> str:
+    """دریافت رمز عبور از کاربر یا ساخت رمز تصادفی"""
+    use_generator =  ask_yes_no("Do you want to generate a password automatically?")
+    if  use_generator:
+        password =PasswordGenerator(16).generate()
+    else:
+        password= get_text("Enter your password:")
+    if check_strength(password)==WEAK:
+            print("Warning:This password is weak")
+    return password
